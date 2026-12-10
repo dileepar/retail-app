@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #0059b3;
+  --color-brand: #fed700;
+  --color-brand-soft: #fff3ae;
+  --color-ink: #17181c;
+  --color-darkest: #1f2126;
+  --color-dark: #565b63;
+  --color-medium: #767b83;
+  --color-light: #e2e4e8;
+  --color-lightest: #f3f4f6;
+  --color-error: hsl(0 70% 40%);
+  --color-warning: hsl(35 95% 28%);
+  --color-success: hsl(150 65% 24%);
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-lift: 0 10px 28px rgb(23 24 28 / .13);
+}
+@layer base {
+  body { @apply bg-white text-darkest text-[16px] leading-relaxed antialiased; }
+  h1, h2 { @apply font-extrabold text-balance; font-stretch: 112%; letter-spacing: -0.015em; }
+  h1 { @apply text-3xl leading-[1.1] sm:text-4xl; }
+  h2 { @apply text-xl leading-snug sm:text-2xl; }
+  h3 { @apply text-base font-bold; }
+  main a:not(.plain):not(.btn):not(.btn-2) { @apply text-primary underline underline-offset-2; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  .on-ink :focus-visible { outline-color: var(--color-brand); }
+  button { cursor: pointer; }
+}
+@layer components {
+  .btn, .btn-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 font-bold text-center transition-colors; }
+  .btn { @apply bg-brand text-ink hover:bg-ink hover:text-white; }
+  .on-ink .btn { @apply hover:bg-white hover:text-ink; }
+  .btn-ink { @apply bg-ink text-white hover:bg-white hover:text-ink; }
+  .btn-2 { @apply border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white; }
+  .btn-3 { @apply inline-flex min-h-12 items-center text-primary underline underline-offset-2; }
+  .input { @apply block w-full min-h-12 rounded-xl border border-medium bg-white px-4 py-2; }
+  .card { @apply rounded-2xl border border-light bg-white p-6; }
+  .stack > * + * { @apply mt-6; }
+  /* Headings that need the widest cut of the typeface. */
+  .display { font-weight: 800; font-stretch: 122%; letter-spacing: -0.03em; }
+}
+.staff { font-size: 15px; }
+.staff .btn, .staff .btn-2, .staff .btn-3, .staff .input { min-height: 2.75rem; }
+input[type="number"].input { max-width: 7rem; }
+.stepper input { appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+/* Leaves room under the footer for the phone "Add to cart" bar. */
+@media (width < 64rem) { body:has(#buy-bar) footer { padding-bottom: 5.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }

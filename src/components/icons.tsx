@@ -1,0 +1,17 @@
+const I = ({ children, className = "size-6" }: { children: React.ReactNode; className?: string }) => <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
+type P = { className?: string };
+export const Cart = (p: P) => <I {...p}><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /></I>;
+export const User = (p: P) => <I {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c1-5 4-7 8-7s7 2 8 7" /></I>;
+export const Search = (p: P) => <I {...p}><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></I>;
+export const Menu = (p: P) => <I {...p}><path d="M4 6h16M4 12h16M4 18h16" /></I>;
+export const Right = (p: P) => <I {...p}><path d="m9 6 6 6-6 6" /></I>;
+export const Check = (p: P) => <I {...p}><path d="m5 12 5 5 9-10" /></I>;
+export const Left = (p: P) => <I {...p}><path d="m15 6-6 6 6 6" /></I>;
+export const Arrow = (p: P) => <I {...p}><path d="M5 12h14M13 6l6 6-6 6" /></I>;
+export const Plus = (p: P) => <I {...p}><path d="M12 5v14M5 12h14" /></I>;
+export const Minus = (p: P) => <I {...p}><path d="M5 12h14" /></I>;
+export const Close = (p: P) => <I {...p}><path d="m6 6 12 12M18 6 6 18" /></I>;
+export const Filter = (p: P) => <I {...p}><path d="M4 7h16M7 12h10M10 17h4" /></I>;
+export const Truck = (p: P) => <I {...p}><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z" /><circle cx="7.5" cy="17.5" r="2" /><circle cx="17" cy="17.5" r="2" /></I>;
+export const Bolt = (p: P) => <I {...p}><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></I>;
+export const Back = (p: P) => <I {...p}><path d="M4 9h10a5 5 0 0 1 0 10H8" /><path d="M8 5 4 9l4 4" /></I>;
